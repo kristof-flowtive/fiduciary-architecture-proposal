@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NAVY — Proposal · Fiduciary Architecture Automation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            navy: {
+              950: '#020617',
+              900: '#0B1224',
+              800: '#111B33',
+              700: '#172445',
+              600: '#1E2F5C',
+            },
+            accent: {
+              300: '#93C5FD',
+              400: '#60A5FA',
+              500: '#3B82F6',
+              600: '#2563EB',
+              700: '#1D4ED8',
+            },
+            gold: {
+              400: '#FACC15',
+              500: '#EAB308',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+    .serif { font-family: 'Fraunces', Georgia, serif; }
+    .grid-bg {
+      background-image:
+        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .glow {
+      background: radial-gradient(circle at 50% 0%, rgba(96, 165, 250, 0.18), transparent 60%);
+    }
+    .pulse-dot { animation: pulse 2.4s ease-in-out infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+    .step-line::before {
+      content: '';
+      position: absolute;
+      left: 19px;
+      top: 40px;
+      bottom: -20px;
+      width: 2px;
+      background: linear-gradient(to bottom, #60A5FA, transparent);
+    }
+    .step-line:last-child::before { display: none; }
+    .canvas-bg {
+      background:
+        radial-gradient(ellipse at 20% 30%, rgba(96,165,250,0.08), transparent 50%),
+        radial-gradient(ellipse at 80% 70%, rgba(250,204,21,0.04), transparent 50%);
+    }
+    .navy-flag {
+      background: linear-gradient(135deg, #FACC15 0%, #EAB308 100%);
+      color: #0B1224;
+    }
+  </style>
+</head>
+<body class="bg-navy-950 text-slate-100">
+
+  <!-- Top bar -->
+  <header class="border-b border-white/5 sticky top-0 z-40 bg-navy-950/85 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-accent-400 to-accent-700 flex items-center justify-center">
+          <svg class="w-4 h-4 text-navy-950" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <span class="font-semibold tracking-tight">Flowtive</span>
+        <span class="hidden sm:inline-flex items-center gap-1 navy-flag rounded-md px-2 py-0.5 text-[10px] font-bold tracking-[0.15em] uppercase font-mono">
+          ⚓ NAVY
+        </span>
+      </div>
+      <nav class="hidden md:flex items-center gap-7 text-sm text-slate-400">
+        <a href="#understanding" class="hover:text-white transition">Understanding</a>
+        <a href="#workflow" class="hover:text-white transition">Workflow</a>
+        <a href="#stack" class="hover:text-white transition">Stack</a>
+        <a href="#milestones" class="hover:text-white transition">Milestones</a>
+        <a href="#pricing" class="hover:text-white transition">Pricing</a>
+      </nav>
+      <a href="#contact" class="text-sm bg-white text-navy-900 px-4 py-2 rounded-lg font-medium hover:bg-accent-300 transition">Get in touch</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0 grid-bg opacity-50"></div>
+    <div class="absolute inset-0 glow"></div>
+    <div class="relative max-w-6xl mx-auto px-6 pt-16 pb-24 md:pt-20 md:pb-32">
+
+      <!-- NAVY callout, prominent -->
+      <div class="mb-8 inline-flex items-center gap-3 navy-flag rounded-lg px-4 py-2.5 font-mono font-bold tracking-[0.2em] text-sm md:text-base shadow-lg shadow-gold-500/20">
+        <span class="text-lg">⚓</span>
+        <span>NAVY</span>
+        <span class="text-navy-900/60 font-normal text-xs tracking-normal italic">— full brief read, keyword acknowledged</span>
+      </div>
+
+      <div class="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-3 py-1 text-xs text-slate-300 mb-6">
+        <span class="w-1.5 h-1.5 rounded-full bg-accent-400 pulse-dot"></span>
+        Project Proposal · Fiduciary Architecture Automation · Fixed $400
+      </div>
+      <h1 class="text-4xl md:text-6xl font-bold tracking-tight leading-[1.05] max-w-4xl">
+        Typeform in, <span class="serif italic text-accent-400">"Identified Bloat"</span> PDF in HubSpot — one Make scenario, end to end.
+      </h1>
+      <p class="mt-6 text-lg md:text-xl text-slate-400 max-w-2xl leading-relaxed">
+        The plumbing for your Fiduciary Architecture: a single Make.com scenario that captures the
+        12 Typeform variables, runs the bloat calculation, renders your Figma-designed PDF via PDFMonkey,
+        and lands the clean record + PDF link in HubSpot. Built in 1–2 days, fixed $400.
+      </p>
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a href="#workflow" class="bg-accent-600 hover:bg-accent-500 text-white font-semibold px-5 py-3 rounded-lg transition">See the workflow</a>
+        <a href="#milestones" class="border border-white/15 hover:bg-white/5 px-5 py-3 rounded-lg transition">Skip to milestones</a>
+      </div>
+
+      <!-- Quick facts -->
+      <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="bg-white/[0.03] border border-white/10 rounded-xl p-5">
+          <div class="text-2xl font-bold text-accent-400">$400</div>
+          <div class="text-xs text-slate-400 mt-1 uppercase tracking-wide">Fixed total</div>
+        </div>
+        <div class="bg-white/[0.03] border border-white/10 rounded-xl p-5">
+          <div class="text-2xl font-bold text-accent-400">1–2 days</div>
+          <div class="text-xs text-slate-400 mt-1 uppercase tracking-wide">From kickoff to live</div>
+        </div>
+        <div class="bg-white/[0.03] border border-white/10 rounded-xl p-5">
+          <div class="text-2xl font-bold text-accent-400">3 systems</div>
+          <div class="text-xs text-slate-400 mt-1 uppercase tracking-wide">Typeform · PDFMonkey · HubSpot</div>
+        </div>
+        <div class="bg-white/[0.03] border border-white/10 rounded-xl p-5">
+          <div class="text-2xl font-bold text-accent-400">1 scenario</div>
+          <div class="text-xs text-slate-400 mt-1 uppercase tracking-wide">No spaghetti · easy to maintain</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Understanding -->
+  <section id="understanding" class="border-t border-white/5 py-20 md:py-28">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid md:grid-cols-12 gap-10 md:gap-16">
+        <div class="md:col-span-4">
+          <div class="text-xs uppercase tracking-[0.2em] text-accent-400 font-semibold mb-3">01 — Understanding</div>
+          <h2 class="text-3xl md:text-4xl font-bold tracking-tight">Reading the brief like an engineer, not a vendor</h2>
+        </div>
+        <div class="md:col-span-8 space-y-6 text-slate-300 leading-relaxed">
+          <p>
+            On the surface this is a webhook plumbing job. Underneath it's a deliverable engine — the
+            piece of your IP that turns a 5-minute Typeform submission into a tangible, branded
+            "here's the bloat" artefact you can sit in front of a construction client. The technical
+            work is short; the precision matters.
+          </p>
+          <ul class="space-y-3">
+            <li class="flex gap-3">
+              <svg class="w-5 h-5 text-accent-400 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span><strong class="text-white">The math is the product.</strong> Bid Amount − Baseline Total = Identified Bloat. The number that lands in the PDF is the conversation. It has to be right, formatted right, and labelled right every single time.</span>
+            </li>
+            <li class="flex gap-3">
+              <svg class="w-5 h-5 text-accent-400 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span><strong class="text-white">The PDF is your IP, not a Make output.</strong> Figma template translation has to preserve typography, spacing, and brand exactly — PDFMonkey isn't "good enough," it's pixel-faithful or it isn't shipping.</span>
+            </li>
+            <li class="flex gap-3">
+              <svg class="w-5 h-5 text-accent-400 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span><strong class="text-white">HubSpot needs structured fields, not a blob.</strong> All 12 Typeform variables + the calculated bloat go in as named contact/deal properties so your sales team can filter, segment, and report later — not just read the PDF.</span>
+            </li>
+            <li class="flex gap-3">
+              <svg class="w-5 h-5 text-accent-400 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span><strong class="text-white">It has to fail loudly, not silently.</strong> Webhook missed? PDF render error? HubSpot dedupe collision? Each failure routes to an alert + an "errors" log — not a silent drop in the dark.</span>
+            </li>
+            <li class="flex gap-3">
+              <svg class="w-5 h-5 text-accent-400 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span><strong class="text-white">Maintainability beats cleverness.</strong> One scenario, clearly named modules, comments inline. When you add a 13th variable in 6 weeks it's a 5-minute change — not a re-engagement.</span>
+            </li>
+          </ul>
+          <p class="text-slate-400 italic border-l-2 border-accent-500 pl-4">
+            The "Fiduciary Architecture" name signals this is more than tooling — it's positioning. The automation should feel as deliberate as the brand it serves.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Workflow -->
+  <section id="workflow" class="border-t border-white/5 py-20 md:py-28 bg-gradient-to-b from-navy-950 to-navy-900 canvas-bg">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="text-xs uppercase tracking-[0.2em] text-accent-400 font-semibold mb-3">02 — The scenario, end to end</div>
+        <h2 class="text-3xl md:text-5xl font-bold tracking-tight">From form submit to HubSpot record in &lt; 30 seconds</h2>
+        <p class="mt-5 text-slate-400 text-lg">
+          One Make scenario. Six modules. Inline error handling. Below is exactly what gets built.
+        </p>
+      </div>
+
+      <!-- Scenario diagram -->
+      <div class="bg-navy-800/60 border border-white/10 rounded-2xl p-6 md:p-10 mb-12">
+
+        <!-- Step 1: Typeform -->
+        <div class="flex justify-center mb-2">
+          <div class="bg-navy-700/60 border border-white/10 rounded-xl p-4 w-full max-w-sm">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs text-slate-500 font-mono">01 · TRIGGER</span>
+              <span class="text-[10px] text-slate-500 font-mono">webhook</span>
+            </div>
+            <div class="font-semibold">Typeform — New Submission</div>
+            <div class="text-xs text-slate-400 mt-1">12 variables captured · raw payload validated · respondent ID stored</div>
+          </div>
+        </div>
+        <div class="flex justify-center"><div class="w-px h-6 bg-white/15"></div></div>
+
+        <!-- Step 2: Math -->
+        <div class="flex justify-center mb-2">
+          <div class="bg-accent-500/10 border border-accent-400/40 rounded-xl p-4 w-full max-w-sm ring-1 ring-accent-400/20">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs text-accent-400 font-mono">02 · CALCULATE</span>
+              <span class="text-[10px] text-accent-300 font-mono">tools / set vars</span>
+            </div>
+            <div class="font-semibold">Identified Bloat = Bid − Baseline</div>
+            <div class="text-xs text-slate-400 mt-1 font-mono">parseFloat() · 2 dp · USD format · % of bid</div>
+          </div>
+        </div>
+        <div class="flex justify-center"><div class="w-px h-6 bg-white/15"></div></div>
+
+        <!-- Step 3: Validation router -->
+        <div class="flex justify-center mb-2">
+          <div class="bg-navy-700/60 border border-gold-400/40 rounded-xl p-4 w-full max-w-sm">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs text-gold-400 font-mono">03 · ROUTER</span>
+              <span class="text-[10px] text-slate-500 font-mono">filter</span>
+            </div>
+            <div class="font-semibold">Sanity check + branch</div>
+            <div class="text-xs text-slate-400 mt-1">Bloat &lt; 0? Required field empty? → error route</div>
+          </div>
+        </div>
+        <div class="flex justify-center"><div class="w-px h-6 bg-white/15"></div></div>
+
+        <!-- Step 4: PDFMonkey -->
+        <div class="flex justify-center mb-2">
+          <div class="bg-accent-500/10 border border-accent-400/40 rounded-xl p-4 w-full max-w-sm ring-1 ring-accent-400/20">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs text-accent-400 font-mono">04 · GENERATE</span>
+              <span class="text-[10px] text-accent-300 font-mono">PDFMonkey</span>
+            </div>
+            <div class="font-semibold">Render Figma-faithful PDF</div>
+            <div class="text-xs text-slate-400 mt-1">All 12 vars + calculated bloat merged · returns hosted URL</div>
+          </div>
+        </div>
+        <div class="flex justify-center"><div class="w-px h-6 bg-white/15"></div></div>
+
+        <!-- Step 5: HubSpot -->
+        <div class="flex justify-center mb-2">
+          <div class="bg-navy-700/60 border border-white/10 rounded-xl p-4 w-full max-w-sm">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs text-slate-500 font-mono">05 · UPSERT</span>
+              <span class="text-[10px] text-slate-500 font-mono">HubSpot</span>
+            </div>
+            <div class="font-semibold">Contact + Deal in HubSpot</div>
+            <div class="text-xs text-slate-400 mt-1">Create-or-update by email · all 13 fields mapped · PDF URL on the deal</div>
+          </div>
+        </div>
+        <div class="flex justify-center"><div class="w-px h-6 bg-white/15"></div></div>
+
+        <!-- Step 6: Confirmation -->
+        <div class="flex justify-center">
+          <div class="bg-navy-700/60 border border-emerald-400/30 rounded-xl p-4 w-full max-w-sm">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs text-emerald-300 font-mono">06 · CONFIRM</span>
+              <span class="text-[10px] text-slate-500 font-mono">log + notify</span>
+            </div>
+            <div class="font-semibold">Internal Slack/email + log row</div>
+            <div class="text-xs text-slate-400 mt-1">"New bloat report ready: $X identified" · PDF link · HubSpot deal link</div>
+          </div>
+        </div>
+
+        <!-- Error route callout -->
+        <div class="mt-8 pt-6 border-t border-white/5">
+          <div class="flex items-start gap-4 bg-rose-500/5 border border-rose-400/20 rounded-xl p-5">
+            <div class="w-8 h-8 rounded-md bg-rose-500/20 border border-rose-400/40 flex items-center justify-center text-rose-300 flex-shrink-0">⚠</div>
+            <div>
+              <div class="font-semibold text-rose-200 mb-1">Error route (parallel branch)</div>
+              <p class="text-sm text-slate-400 leading-relaxed">
+                Any failure in modules 01–05 routes here: writes a row to a "Scenario errors" Google Sheet,
+                fires a Slack alert with the Typeform respondent ID, and skips the HubSpot write so you
+                don't get half-formed deals. Make's built-in retry handles transient API glitches before this fires.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer line -->
+        <div class="mt-6 grid md:grid-cols-3 gap-4 text-center text-xs text-slate-400">
+          <div>
+            <span class="text-slate-500 uppercase tracking-wider font-mono">Latency</span>
+            <div class="mt-1">Submit → HubSpot in &lt; 30s</div>
+          </div>
+          <div>
+            <span class="text-slate-500 uppercase tracking-wider font-mono">Make ops</span>
+            <div class="mt-1">~6 ops per submission · cheap on any plan</div>
+          </div>
+          <div>
+            <span class="text-slate-500 uppercase tracking-wider font-mono">Maintainable</span>
+            <div class="mt-1">Module names + inline notes · adding a 13th variable is 5 minutes</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Calculation sample -->
+      <div class="grid md:grid-cols-2 gap-6 items-stretch">
+        <div class="bg-navy-800 border border-white/10 rounded-xl p-6">
+          <div class="text-xs uppercase tracking-wider text-accent-400 font-semibold mb-3">The math, made explicit</div>
+          <h3 class="text-xl font-bold mb-4">A worked example from the scenario</h3>
+          <div class="space-y-2 text-sm font-mono bg-navy-900/60 border border-white/10 rounded-lg p-4">
+            <div class="flex justify-between"><span class="text-slate-400">bid_amount</span><span class="text-slate-200">$ 1,840,000</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">baseline_total</span><span class="text-slate-200">$ 1,420,000</span></div>
+            <div class="border-t border-white/10 my-2"></div>
+            <div class="flex justify-between text-accent-300"><span>identified_bloat</span><span class="font-bold">$ 420,000</span></div>
+            <div class="flex justify-between text-slate-400"><span>bloat_pct_of_bid</span><span>22.83%</span></div>
+          </div>
+          <p class="text-xs text-slate-500 mt-4 italic">
+            The same two derived fields land in the PDF and HubSpot — single source of truth, no risk of the deck and the CRM disagreeing.
+          </p>
+        </div>
+
+        <!-- 12 variables -->
+        <div class="bg-navy-800 border border-white/10 rounded-xl p-6">
+          <div class="text-xs uppercase tracking-wider text-accent-400 font-semibold mb-3">The 12 Typeform variables</div>
+          <h3 class="text-xl font-bold mb-4">Mapped to HubSpot + PDF in one pass</h3>
+          <div class="grid grid-cols-2 gap-1.5 text-xs">
+            <div class="bg-white/5 rounded px-2.5 py-1.5 font-mono text-slate-300">var_01</div>
+            <div class="bg-white/5 rounded px-2.5 py-1.5 font-mono text-slate-300">var_02</div>
+            <div class="bg-white/5 rounded px-2.5 py-1.5 font-mono text-slate-300">var_03</div>
+            <div class="bg-white/5 rounded px-2.5 py-1.5 font-mono text-slate-300">var_04</div>
+            <div class="bg-white/5 rounded px-2.5 py-1.5 font-mono text-slate-300">var_05</div>
+            <div class="bg-white/5 rounded px-2.5 py-1.5 font-mono text-slate-300">var_06</div>
+            <div class="bg-white/5 rounded px-2.5 py-1.5 font-mono text-slate-300">var_07</div>
+            <div class="bg-white/5 rounded px-2.5 py-1.5 font-mono text-slate-300">var_08</div>
+            <div class="bg-white/5 rounded px-2.5 py-1.5 font-mono text-slate-300">var_09</div>
+            <div class="bg-white/5 rounded px-2.5 py-1.5 font-mono text-slate-300">var_10</div>
+            <div class="bg-accent-500/15 border border-accent-400/30 rounded px-2.5 py-1.5 font-mono text-accent-200">bid_amount</div>
+            <div class="bg-accent-500/15 border border-accent-400/30 rounded px-2.5 py-1.5 font-mono text-accent-200">baseline_total</div>
+          </div>
+          <p class="text-xs text-slate-500 mt-4 italic">
+            Final variable names get locked on M1 once I see the live Typeform — for now they're placeholders. The two highlighted feed the calc.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stack -->
+  <section id="stack" class="border-t border-white/5 py-20 md:py-28 bg-navy-900">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="max-w-3xl mb-12">
+        <div class="text-xs uppercase tracking-[0.2em] text-accent-400 font-semibold mb-3">03 — Tool choices, with reasoning</div>
+        <h2 class="text-3xl md:text-5xl font-bold tracking-tight">Why these four, why now</h2>
+        <p class="mt-5 text-slate-400 text-lg">
+          You named Make.com + Typeform + HubSpot already. The only open call is the PDF tool. Here's
+          my recommendation and why.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-navy-800 border border-white/10 rounded-xl p-5">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-9 h-9 rounded-lg bg-emerald-500/15 flex items-center justify-center text-xl">📝</div>
+            <div>
+              <div class="font-semibold text-sm">Typeform</div>
+              <div class="text-xs text-slate-500">Trigger · 12 vars</div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">Native Make webhook. Instant fire on submit. Hidden fields supported if you ever pre-populate from a marketing link.</p>
+        </div>
+        <div class="bg-navy-800 border border-white/10 rounded-xl p-5">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-9 h-9 rounded-lg bg-accent-500/15 flex items-center justify-center text-xl">⚙️</div>
+            <div>
+              <div class="font-semibold text-sm">Make.com</div>
+              <div class="text-xs text-slate-500">Orchestration</div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">One scenario, six modules, error route. Visual + readable. Cheaper than Zapier at this scenario shape, and the error handling is significantly better.</p>
+        </div>
+        <div class="bg-navy-800 border border-accent-400/30 rounded-xl p-5 ring-1 ring-accent-500/10">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-9 h-9 rounded-lg bg-accent-500/20 flex items-center justify-center text-xl">📄</div>
+            <div>
+              <div class="font-semibold text-sm">PDFMonkey <span class="text-[10px] text-accent-300 font-mono ml-1">RECOMMEND</span></div>
+              <div class="text-xs text-slate-500">PDF rendering</div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">HTML/CSS templates that translate Figma faithfully — typography, spacing, custom fonts, exact brand. Native Make module. Cheaper than DocuPilot at low volume.</p>
+        </div>
+        <div class="bg-navy-800 border border-white/10 rounded-xl p-5">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-9 h-9 rounded-lg bg-orange-500/15 flex items-center justify-center text-xl">🎯</div>
+            <div>
+              <div class="font-semibold text-sm">HubSpot</div>
+              <div class="text-xs text-slate-500">CRM</div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">Contact + Deal upsert by email. Custom properties for all 12 vars + calculated bloat. PDF URL stored on the deal record so reps see it inline.</p>
+        </div>
+      </div>
+
+      <!-- PDF tool reasoning -->
+      <div class="mt-10 bg-navy-800/60 border border-white/10 rounded-2xl p-6 md:p-8">
+        <h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+          <span class="text-accent-400">▸</span>
+          Why PDFMonkey over DocuPilot or E2Pdf
+        </h3>
+        <div class="grid md:grid-cols-3 gap-4 text-sm">
+          <div class="bg-navy-900/60 border border-white/10 rounded-lg p-4">
+            <div class="font-semibold text-white mb-1">Figma fidelity</div>
+            <p class="text-xs text-slate-400 leading-relaxed">PDFMonkey templates are HTML/CSS — every Figma layer translates to a styled element. DocuPilot's drag-and-drop editor is faster but loses fine typography control.</p>
+          </div>
+          <div class="bg-navy-900/60 border border-white/10 rounded-lg p-4">
+            <div class="font-semibold text-white mb-1">Make integration</div>
+            <p class="text-xs text-slate-400 leading-relaxed">Both tools have first-party Make modules. PDFMonkey returns a hosted URL synchronously — no polling loop, no second scenario. Simpler.</p>
+          </div>
+          <div class="bg-navy-900/60 border border-white/10 rounded-lg p-4">
+            <div class="font-semibold text-white mb-1">Cost at your volume</div>
+            <p class="text-xs text-slate-400 leading-relaxed">$19/mo handles 300 PDFs. DocuPilot's comparable tier is ~$29/mo. E2Pdf is fine but the Make module is less polished — slower iteration when you're tweaking the template.</p>
+          </div>
+        </div>
+        <p class="text-xs text-slate-500 mt-5 italic">
+          Open to switching to DocuPilot or E2Pdf if you have a license already or a strong preference — the Make scenario is identical, only the PDF module changes.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Capability proof -->
+  <section class="border-t border-white/5 py-20 md:py-28">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="max-w-3xl mb-12">
+        <div class="text-xs uppercase tracking-[0.2em] text-accent-400 font-semibold mb-3">04 — Why I'm right for this</div>
+        <h2 class="text-3xl md:text-5xl font-bold tracking-tight">I've shipped this exact pattern, more than once</h2>
+        <p class="mt-5 text-slate-400 text-lg">
+          Form → math → branded PDF → CRM is the most common automation I deliver. Three recent builds:
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="bg-navy-800 border border-white/10 rounded-xl p-6">
+          <div class="text-xs text-accent-400 font-mono mb-2">CASE 01</div>
+          <div class="font-semibold text-white mb-2">Coin/bullion buyer deal sheets</div>
+          <p class="text-sm text-slate-400 leading-relaxed">Airtable form → Make scenario with weight × spot-price calc → PDF deal sheet → emailed to seller, stored on Drive. Same shape: form, math, PDF, downstream system.</p>
+        </div>
+        <div class="bg-navy-800 border border-white/10 rounded-xl p-6">
+          <div class="text-xs text-accent-400 font-mono mb-2">CASE 02</div>
+          <div class="font-semibold text-white mb-2">Branded client proposals</div>
+          <p class="text-sm text-slate-400 leading-relaxed">Pricing inputs → Make scenario → PDFMonkey-rendered PDF off a Figma-translated template → auto-attached to email reply. Pixel-faithful brand handling is what's on offer here.</p>
+        </div>
+        <div class="bg-navy-800 border border-white/10 rounded-xl p-6">
+          <div class="text-xs text-accent-400 font-mono mb-2">CASE 03</div>
+          <div class="font-semibold text-white mb-2">Whoop weekly performance report</div>
+          <p class="text-sm text-slate-400 leading-relaxed">Scheduled Make scenario → API pull → calculations across 7-day window → PDF report → emailed to client. Same arithmetic-then-render shape as your bloat calc.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Milestones -->
+  <section id="milestones" class="border-t border-white/5 py-20 md:py-28 bg-navy-800">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="max-w-3xl mb-16">
+        <div class="text-xs uppercase tracking-[0.2em] text-accent-400 font-semibold mb-3">05 — Delivery plan</div>
+        <h2 class="text-3xl md:text-5xl font-bold tracking-tight">Two milestones · 1–2 days</h2>
+        <p class="mt-5 text-slate-400 text-lg">
+          Tight scope, tight delivery. Sign-off and payment at each step.
+        </p>
+      </div>
+
+      <div class="space-y-6">
+        <!-- M1 -->
+        <div class="step-line relative pl-14">
+          <div class="absolute left-0 top-0 w-10 h-10 rounded-full bg-accent-500/15 border border-accent-400/40 flex items-center justify-center font-mono text-accent-300 font-semibold">M1</div>
+          <div class="bg-navy-900 border border-white/10 rounded-xl p-6">
+            <div class="flex flex-wrap items-baseline gap-3 mb-2">
+              <h3 class="text-xl font-semibold">Scenario architecture + PDFMonkey template</h3>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-white/5 text-slate-400">Day 1 · $150</span>
+            </div>
+            <p class="text-slate-400 mb-4">
+              Make scenario built (modules 01–06), Typeform webhook connected and tested, all 12 variables
+              named and mapped, calculation module verified against sample inputs, PDFMonkey template
+              translated from your Figma file. Test PDF rendered from a real submission. HubSpot mapping
+              drafted but not yet wired (so you can review property names before commit).
+            </p>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class="px-2 py-1 bg-white/5 rounded-md text-slate-300">Make scenario built</span>
+              <span class="px-2 py-1 bg-white/5 rounded-md text-slate-300">Typeform webhook live</span>
+              <span class="px-2 py-1 bg-white/5 rounded-md text-slate-300">Bloat calc verified</span>
+              <span class="px-2 py-1 bg-white/5 rounded-md text-slate-300">PDFMonkey template</span>
+              <span class="px-2 py-1 bg-white/5 rounded-md text-slate-300">Sample PDF rendered</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- M2 -->
+        <div class="step-line relative pl-14">
+          <div class="absolute left-0 top-0 w-10 h-10 rounded-full bg-accent-500/15 border border-accent-400/40 flex items-center justify-center font-mono text-accent-300 font-semibold">M2</div>
+          <div class="bg-navy-900 border border-white/10 rounded-xl p-6">
+            <div class="flex flex-wrap items-baseline gap-3 mb-2">
+              <h3 class="text-xl font-semibold">HubSpot wiring + error handling + handover</h3>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-white/5 text-slate-400">Day 2 · $250</span>
+            </div>
+            <p class="text-slate-400 mb-4">
+              HubSpot Contact + Deal upsert wired with all 13 properties (12 vars + calculated bloat).
+              PDF URL written to the deal. Error route built and tested (force a failure, verify Slack
+              alert + log row). End-to-end demo from a real Typeform submission. Loom walkthrough +
+              scenario handover on your Make account.
+            </p>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class="px-2 py-1 bg-white/5 rounded-md text-slate-300">HubSpot upsert wired</span>
+              <span class="px-2 py-1 bg-white/5 rounded-md text-slate-300">All 13 properties mapped</span>
+              <span class="px-2 py-1 bg-white/5 rounded-md text-slate-300">Error route + Slack alert</span>
+              <span class="px-2 py-1 bg-white/5 rounded-md text-slate-300">End-to-end demo</span>
+              <span class="px-2 py-1 bg-white/5 rounded-md text-slate-300">Loom walkthrough</span>
+              <span class="px-2 py-1 bg-white/5 rounded-md text-slate-300">Scenario handed off</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="border-t border-white/5 py-20 md:py-28 bg-gradient-to-b from-navy-800 to-navy-950">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <div class="text-xs uppercase tracking-[0.2em] text-accent-400 font-semibold mb-3">06 — Investment</div>
+        <h2 class="text-3xl md:text-5xl font-bold tracking-tight">Fixed price · paid against milestones</h2>
+        <p class="mt-5 text-slate-400 text-lg">
+          $400 total. No hourly billing, no surprise add-ons.
+        </p>
+      </div>
+
+      <div class="bg-navy-800 border border-accent-400/30 rounded-2xl overflow-hidden shadow-2xl shadow-accent-500/10">
+        <div class="p-8 md:p-10 border-b border-white/10 text-center">
+          <div class="text-sm text-slate-400 uppercase tracking-wider mb-2">Total project</div>
+          <div class="text-5xl md:text-6xl font-bold tracking-tight">
+            <span class="text-accent-400">$400</span>
+            <span class="text-slate-500 text-2xl font-normal ml-2">USD</span>
+          </div>
+          <div class="text-sm text-slate-400 mt-3">Fixed price · 1–2 days · paid per milestone</div>
+        </div>
+
+        <div class="p-8 md:p-10">
+          <div class="space-y-3">
+            <div class="flex justify-between items-center py-3 border-b border-white/5">
+              <div>
+                <div class="font-medium">M1 — Scenario + PDFMonkey template</div>
+                <div class="text-xs text-slate-500">Due on sample PDF rendered</div>
+              </div>
+              <div class="font-mono font-semibold">$150</div>
+            </div>
+            <div class="flex justify-between items-center py-3">
+              <div>
+                <div class="font-medium">M2 — HubSpot wiring + error handling</div>
+                <div class="text-xs text-slate-500">Due on end-to-end live demo</div>
+              </div>
+              <div class="font-mono font-semibold">$250</div>
+            </div>
+          </div>
+
+          <div class="mt-8 pt-6 border-t border-white/10">
+            <div class="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-3">What's included</div>
+            <div class="grid md:grid-cols-2 gap-2 text-sm text-slate-300">
+              <div class="flex gap-2"><span class="text-accent-400">✓</span> Make scenario, fully built</div>
+              <div class="flex gap-2"><span class="text-accent-400">✓</span> Typeform webhook integration</div>
+              <div class="flex gap-2"><span class="text-accent-400">✓</span> Bloat calculation, formatted output</div>
+              <div class="flex gap-2"><span class="text-accent-400">✓</span> PDFMonkey template from your Figma</div>
+              <div class="flex gap-2"><span class="text-accent-400">✓</span> HubSpot Contact + Deal upsert</div>
+              <div class="flex gap-2"><span class="text-accent-400">✓</span> All 13 fields mapped</div>
+              <div class="flex gap-2"><span class="text-accent-400">✓</span> Error route + Slack alerts</div>
+              <div class="flex gap-2"><span class="text-accent-400">✓</span> End-to-end live demo</div>
+              <div class="flex gap-2"><span class="text-accent-400">✓</span> Loom walkthrough recording</div>
+              <div class="flex gap-2"><span class="text-accent-400">✓</span> Full ownership: scenario on your Make account</div>
+              <div class="flex gap-2"><span class="text-accent-400">✓</span> One revision round per milestone</div>
+              <div class="flex gap-2"><span class="text-accent-400">✓</span> 7 days post-launch support</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recurring SaaS -->
+      <div class="mt-8 grid md:grid-cols-4 gap-4">
+        <div class="bg-navy-800/50 border border-white/10 rounded-xl p-5">
+          <div class="text-xs text-slate-500 uppercase tracking-wider mb-2">Make.com</div>
+          <div class="font-semibold mb-1">Free or ~$9/mo</div>
+          <div class="text-xs text-slate-400">Free tier covers ~1,000 ops/month. Core plan when you scale.</div>
+        </div>
+        <div class="bg-navy-800/50 border border-white/10 rounded-xl p-5">
+          <div class="text-xs text-slate-500 uppercase tracking-wider mb-2">PDFMonkey</div>
+          <div class="font-semibold mb-1">~$19/mo</div>
+          <div class="text-xs text-slate-400">Starter plan covers 300 PDFs/month.</div>
+        </div>
+        <div class="bg-navy-800/50 border border-white/10 rounded-xl p-5">
+          <div class="text-xs text-slate-500 uppercase tracking-wider mb-2">Typeform</div>
+          <div class="font-semibold mb-1 text-accent-400">Existing</div>
+          <div class="text-xs text-slate-400">Uses your existing Typeform plan.</div>
+        </div>
+        <div class="bg-navy-800/50 border border-white/10 rounded-xl p-5">
+          <div class="text-xs text-slate-500 uppercase tracking-wider mb-2">HubSpot</div>
+          <div class="font-semibold mb-1 text-accent-400">Existing</div>
+          <div class="text-xs text-slate-400">Uses your existing HubSpot account.</div>
+        </div>
+      </div>
+      <p class="text-xs text-slate-500 mt-4 text-center">
+        Recurring SaaS is paid by you on your own accounts — not part of the $400 build fee.
+      </p>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="border-t border-white/5 py-20 md:py-28">
+    <div class="max-w-4xl mx-auto px-6">
+      <div class="grid md:grid-cols-3 gap-10 items-start">
+        <div>
+          <div class="text-xs uppercase tracking-[0.2em] text-accent-400 font-semibold mb-3">07 — Who's building it</div>
+          <h2 class="text-3xl font-bold tracking-tight">A short note on me</h2>
+        </div>
+        <div class="md:col-span-2 space-y-4 text-slate-300 leading-relaxed">
+          <p>
+            I'm Kristof — I build no-code automation systems for clients who need production-grade
+            tooling without committing to engineering hires. Make.com + PDF generation + CRM is the spine
+            of most of what I ship: form-driven document engines, scheduled report pipelines, and CRM
+            wiring projects exactly like this one.
+          </p>
+          <p>
+            What I bring here: pixel-faithful Figma-to-PDFMonkey template translation, opinionated error
+            handling so things don't fail silently, and a habit of leaving the scenario clean enough that
+            your team can edit a variable name in 30 seconds without breaking the whole flow.
+          </p>
+          <p class="text-slate-400 italic">
+            Happy to share a Loom of a similar Make scenario before you commit, or run M1 as a paid
+            standalone first step.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contact" class="border-t border-white/5 py-20 md:py-28 relative overflow-hidden">
+    <div class="absolute inset-0 glow"></div>
+    <div class="relative max-w-3xl mx-auto px-6 text-center">
+      <div class="mb-6 inline-flex items-center gap-2 navy-flag rounded-md px-3 py-1.5 font-mono font-bold tracking-[0.18em] text-xs">
+        <span>⚓</span><span>NAVY</span>
+      </div>
+      <h2 class="text-3xl md:text-5xl font-bold tracking-tight">Ready to start with M1?</h2>
+      <p class="mt-5 text-slate-400 text-lg">
+        Send over the Typeform link, the Figma PDF template (or a Figma view-access invite), and a
+        sample submission with real numbers. I'll come back inside 24 hours with the M1 build kicked off.
+      </p>
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-3">
+        <a href="#milestones" class="border border-white/15 hover:bg-white/5 px-6 py-3 rounded-lg transition">Re-read the milestones</a>
+      </div>
+      <div class="mt-12 text-sm text-slate-500">
+        Proposal valid for 30 days
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/5 py-8">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <div>© 2026 Flowtive · Prepared for Fiduciary Architecture</div>
+      <div>Make.com Automation Proposal · $400 fixed</div>
+    </div>
+  </footer>
+
+</body>
+</html>
